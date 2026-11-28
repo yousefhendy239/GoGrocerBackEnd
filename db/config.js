@@ -1,0 +1,39 @@
+const mongoose = require("mongoose");
+
+let ready_connection = null;
+
+const connectDB = async () => {
+  try {
+    const MONGO_URL = process.env.DB_LINK;
+
+    if (!MONGO_URL) {
+      throw new Error("error in con");
+    }
+
+    if (mongoose.connection.readyState === 1) {
+      return mongoose.connection;
+    }
+    if (ready_connection) {
+      return ready_connection;
+    }
+
+    ready_connection = mongoose
+      .connect(MONGO_URL, {
+        maxPoolSize: 5,
+        serverSelectionTimeoutMS: 10000,
+      })
+      .then(() => {
+        console.log("DB connected");
+        return mongoose.connection;
+      })
+      .catch(() => {
+        console.log("error in DB");
+        ready_connection = null;
+      });
+
+    return await ready_connection;
+  } catch {
+    console.log("error in DB connection ");
+  }
+};
+module.exports = connectDB;
