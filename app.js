@@ -1,11 +1,14 @@
+require("dotenv").config();
 const express = require("express");
 const connectDB = require("./db/config.js");
-require("dotenv").config();
-
 const app = express();
 app.use(express.json());
 
+const product_router = require("./routes/products.routes.js");
+
 connectDB();
+
+app.use("/api/v1/products", product_router);
 
 app.get("/", (req, res) => {
   res.status(200).json({
