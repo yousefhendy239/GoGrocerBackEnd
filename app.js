@@ -1,8 +1,11 @@
 const express = require("express");
+const cors = require("cors");
 const connectDB = require("./db/config.js");
 require("dotenv").config();
+const productsRoutes = require("./routes/products.routes");
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 connectDB();
@@ -14,6 +17,8 @@ app.get("/", (req, res) => {
     data: null,
   });
 });
+
+app.use("/api/products", productsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

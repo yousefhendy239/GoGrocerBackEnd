@@ -26,14 +26,15 @@ const connectDB = async () => {
         console.log("DB connected");
         return mongoose.connection;
       })
-      .catch(() => {
-        console.log("error in DB");
+      .catch((err) => {
+        console.log("error in DB:", err.message);
         ready_connection = null;
       });
 
     return await ready_connection;
-  } catch {
-    console.log("error in DB connection ");
+  } catch (err) {
+    console.log("error in DB connection:", err.message);
   }
 };
+
 module.exports = connectDB;
