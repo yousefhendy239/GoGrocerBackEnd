@@ -3,17 +3,15 @@ const mongoose = require("mongoose");
 const productSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
-    category: {
-      type: String,
-      required: true,
-      enum: ["Fruits", "Vegetables", "Bakery", "Pantry", "Organic"],
-    },
+    category: { type: String, required: true, trim: true },
     price: { type: Number, required: true, min: 0 },
-    unit: { type: String, default: "each" },
-    rating: { type: Number, default: 0, min: 0, max: 5 },
-    badge: { type: String, default: "" },
+    description: { type: String, default: "" },
     image: { type: String, default: "" },
     imagePublicId: { type: String, default: "" },
+    unit: { type: String, default: "each" },
+    badge: { type: String, default: "" },
+    rating: { type: Number, default: 0, min: 0, max: 5 },
+    reviews: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true }
 );
