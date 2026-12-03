@@ -42,36 +42,6 @@ exports.getProductById = async (req, res) => {
   }
 };
 
-exports.addProduct = async (req, res) => {
-  try {
-    const { name, category, price, description, unit, rating, reviews, badge } =
-      req.body;
-    const product = await Product.create({
-      name,
-      category,
-      price,
-      description,
-      unit,
-      rating,
-      reviews,
-      badge,
-      image: req.file ? req.file.path : "",
-      imagePublicId: req.file ? req.file.filename : "",
-    });
-    res.status(201).json({
-      status: "success",
-      message: "Product created",
-      data: product,
-    });
-  } catch (err) {
-    res.status(400).json({
-      status: "error",
-      message: err.message,
-      data: null,
-    });
-  }
-};
-
 exports.updateProduct = async (req, res) => {
   try {
     const product = await Product.findById(req.params.id);

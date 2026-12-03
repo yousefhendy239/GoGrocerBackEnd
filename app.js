@@ -18,7 +18,6 @@ app.get("/", (req, res) => {
   });
 });
 
-app.use("/api/products", productsRoutes);
 app.use("/api/v1/products", productsRoutes);
 
 app.use((req, res) => {
