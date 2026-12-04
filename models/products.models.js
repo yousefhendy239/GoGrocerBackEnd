@@ -6,10 +6,11 @@ const Product_Schema = new mongoose.Schema(
     category: { type: String, required: true, trim: true },
     price: { type: Number, required: true, min: 0 },
     description: { type: String, default: "" },
-    image: { type: String, required: true },
+    image_url: { type: String, required: true },
+    image_id: { type: String, required: true },
 
     unit: { type: String, default: "each" },
-    badge: { type: String, default: "" },
+
     rating: { type: Number, default: 0, min: 0, max: 5 },
     reviews: { type: Number, default: 0, min: 0 },
   },
