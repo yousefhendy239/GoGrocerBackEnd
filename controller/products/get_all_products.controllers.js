@@ -4,17 +4,16 @@ const get_all_products = async (req, res) => {
   // write logic in scope
 
   try {
-    const products = await product_model.find().sort({ createdAt: -1 });
-
+    const products = await product_model.find({});
     res.status(200).json({
-      status: "success",
+      status: 200,
       message: "Products fetched successfully",
       data: products,
     });
   } catch (error) {
     res.status(500).json({
-      status: "error",
-      message: error.message,
+      status: 500,
+      message: "server down",
       data: null,
     });
   }

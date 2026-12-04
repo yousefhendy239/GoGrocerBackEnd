@@ -8,8 +8,8 @@ const get_single_products = async (req, res) => {
 
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({
-        status: "error",
-        message: "Invalid product id",
+        status: 400,
+        message: "prduct not found",
         data: null,
       });
     }
@@ -18,21 +18,21 @@ const get_single_products = async (req, res) => {
 
     if (!product) {
       return res.status(404).json({
-        status: "error",
+        status: 404,
         message: "Product not found",
         data: null,
       });
     }
 
     res.status(200).json({
-      status: "success",
+      status: 200,
       message: "Product fetched successfully",
       data: product,
     });
   } catch (error) {
     res.status(500).json({
-      status: "error",
-      message: error.message,
+      status: 500,
+      message: "server down",
       data: null,
     });
   }
