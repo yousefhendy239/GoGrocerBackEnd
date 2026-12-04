@@ -1,9 +1,16 @@
 const express = require("express");
-const get_all_products = require("../controller/products/get_all_products.controllers.js");
-const get_single_products = require("../controller/products/get_single_products.controllers.js");
 const router = express.Router();
+const upload = require("../middleware/upload.middleware");
+const {
+  getProducts,
+  getProductById,
+  updateProduct,
+  deleteProduct,
+} = require("../controller/products.controler");
 
-router.get("/", get_all_products);
-router.get("/:id", get_single_products);
+router.get("/", getProducts);
+router.get("/:id", getProductById);
+router.put("/:id", upload.single("image"), updateProduct);
+router.delete("/:id", deleteProduct);
 
 module.exports = router;
