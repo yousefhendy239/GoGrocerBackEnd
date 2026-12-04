@@ -5,5 +5,5 @@ const router = express.Router();
 
 router.get("/", get_all_products);
 router.get("/:id", get_single_products);
-
+router.post("/add");
 module.exports = router;

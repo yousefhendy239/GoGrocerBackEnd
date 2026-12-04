@@ -8,9 +8,7 @@ const Product_Schema = new mongoose.Schema(
     description: { type: String, default: "" },
     image_url: { type: String, required: true },
     image_id: { type: String, required: true },
-
     unit: { type: String, default: "each" },
-
     rating: { type: Number, default: 0, min: 0, max: 5 },
     reviews: { type: Number, default: 0, min: 0 },
   },
