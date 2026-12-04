@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const Product_Schema = new mongoose.Schema(
+const productSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
     category: { type: String, required: true, trim: true },
@@ -12,8 +12,10 @@ const Product_Schema = new mongoose.Schema(
     rating: { type: Number, default: 0, min: 0, max: 5 },
     reviews: { type: Number, default: 0, min: 0 },
   },
-  { timestamps: true },
+  { timestamps: true }
 );
 
-const PRODUCTS = mongoose.model("products", Product_Schema);
+
+
+const PRODUCTS =mongoose.model("Product", productSchema);
 module.exports = PRODUCTS;
