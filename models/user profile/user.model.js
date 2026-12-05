@@ -22,7 +22,10 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
-      match: [/^\S+@\S+\.\S+$/, "Please enter a valid email address"],
+      match: [
+        /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+        "Please enter a valid email address",
+      ],
     },
     phone: {
       type: String,
@@ -33,9 +36,15 @@ const userSchema = new mongoose.Schema(
       trim: true,
       maxlength: [90, "Address cannot exceed 90 characters"],
     },
+    role: {
+      type: String,
+      required: [true, "your role is required!"],
+      default: "user",
+      enum: ["admin", "user"],
+    },
   },
   { timestamps: true },
 );
 
-UserSchema.index({ email: 1, firstName: 1 });
+UserSchema.index({ email: 1 });
 module.exports = mongoose.model("User", userSchema);
