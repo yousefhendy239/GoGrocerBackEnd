@@ -18,7 +18,7 @@ const add_product = async (req, res) => {
         data: null,
       });
     }
-    // const img = await upload_to_cloudinary(req.file.buffer);
+    const img = await upload_to_cloudinary(req.file.buffer);
 
     const new_product = await PRODUCTS.create({
       name,
@@ -26,8 +26,8 @@ const add_product = async (req, res) => {
       price: +price,
       description,
       unit: +unit,
-      image_url: req.file.path,
-      image_id: req.file.filename,
+      image_url: img.url,
+      image_id: img.img_id,
     });
 
     return res.status(201).json({
@@ -36,9 +36,11 @@ const add_product = async (req, res) => {
       data: null,
     });
   } catch (error) {
+    console.log(error.message);
+
     return res.status(500).json({
       status: 500,
-      message: "Failed to add product",
+      message: error.message,
       data: null,
     });
   }
