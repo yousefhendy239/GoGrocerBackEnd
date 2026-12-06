@@ -3,7 +3,7 @@ const USER = require("../../models/user.model.js");
 
 const getSingleUser = async (req, res) => {
   try {
-    const { id } = req.params;
+    const id = req.user.id;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
