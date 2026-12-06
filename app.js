@@ -8,7 +8,19 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-connectDB();
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (er) {
+    console.log(er.message);
+    res.status(500).json({
+      status: 500,
+      message: `${er.message || "server down please try again later"}`,
+      data: null,
+    });
+  }
+});
 
 app.get("/", (req, res) => {
   res.status(200).json({

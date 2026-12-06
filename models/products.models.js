@@ -12,10 +12,8 @@ const productSchema = new mongoose.Schema(
     rating: { type: Number, default: 0, min: 0, max: 5 },
     reviews: { type: Number, default: 0, min: 0 },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-
-
-const PRODUCTS =mongoose.model("Product", productSchema);
+const PRODUCTS = mongoose.model("Product", productSchema);
 module.exports = PRODUCTS;

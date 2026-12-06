@@ -1,4 +1,5 @@
 const PRODUCTS = require("../../models/products.models");
+
 const get_all_products = async (req, res) => {
   // write logic in scope
 
@@ -13,7 +14,7 @@ const get_all_products = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 500,
-      message: "server down",
+      message: error.message,
       data: null,
     });
   }
