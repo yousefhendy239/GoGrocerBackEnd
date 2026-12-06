@@ -33,6 +33,8 @@ const connectDB = async () => {
     return await ready_connection;
   } catch (err) {
     console.log("error in DB connection:", err.message);
+    ready_connection = null;
+    return ready_connection;
   }
 };
 

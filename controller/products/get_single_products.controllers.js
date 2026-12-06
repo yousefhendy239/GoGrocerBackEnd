@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const product_model = require("../../models/products.models.js");
+const PRODUCTS = require("../../models/products.models.js");
 
 const get_single_products = async (req, res) => {
   //write logic in scope
@@ -14,7 +14,7 @@ const get_single_products = async (req, res) => {
       });
     }
 
-    const product = await product_model.findById(id);
+    const product = await PRODUCTS.findById(id);
 
     if (!product) {
       return res.status(404).json({
