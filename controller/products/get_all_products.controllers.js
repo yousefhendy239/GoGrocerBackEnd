@@ -1,10 +1,10 @@
-const product_model = require("../../models/products.models.js");
-
+const PRODUCTS = require("../../models/products.models");
 const get_all_products = async (req, res) => {
   // write logic in scope
 
   try {
-    const products = await product_model.find({});
+    const products = await PRODUCTS.find({});
+
     res.status(200).json({
       status: 200,
       message: "Products fetched successfully",

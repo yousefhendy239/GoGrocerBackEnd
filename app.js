@@ -12,7 +12,7 @@ connectDB();
 
 app.get("/", (req, res) => {
   res.status(200).json({
-    status: "success",
+    status: 200,
     message: "Server is running successfully",
     data: null,
   });
@@ -22,7 +22,7 @@ app.use("/api/v1/products", productsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
-    status: "error",
+    status: 404,
     message: "Route not found",
     data: null,
   });
