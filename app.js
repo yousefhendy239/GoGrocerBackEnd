@@ -8,7 +8,7 @@ const cartRoutes = require("./routes/cart.routes");
 const app = express();
 app.use(express.json());
 //------
-const allowed_origin = "go-grocer-eta.vercel.app";
+const allowed_origin = "https://go-grocer-eta.vercel.app";
 app.use(
   cors({
     origin: (origin, next) => {
