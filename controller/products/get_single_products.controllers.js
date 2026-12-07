@@ -9,7 +9,7 @@ const get_single_products = async (req, res) => {
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({
         status: 400,
-        message: "prduct not found",
+        message: "invalide id type",
         data: null,
       });
     }

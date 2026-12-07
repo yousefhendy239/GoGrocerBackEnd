@@ -5,9 +5,26 @@ const connectDB = require("./db/config.js");
 const productsRoutes = require("./routes/products.routes");
 
 const app = express();
-app.use(cors());
 app.use(express.json());
+//------
+const allowed_origin = "go-grocer-eta.vercel.app";
+app.use(
+  cors({
+    origin: (origin, next) => {
+      //test enay tool test
+      if (!origin) {
+        return next(null, true);
+      }
 
+      if (origin === allowed_origin) {
+        return next(null, true);
+      }
+
+      return next(null, false);
+    },
+  }),
+);
+//----------
 app.use(async (req, res, next) => {
   try {
     await connectDB();
