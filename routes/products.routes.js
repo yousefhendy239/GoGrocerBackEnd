@@ -3,10 +3,11 @@ const router = express.Router();
 const upload = require("../middleware/upload.middleware");
 const {
   getProducts,
-  getProductById,
-  updateProduct,
-  deleteProduct,
+  getProductById 
 } = require("../controller/products.controler");
+
+const updateProduct = require("../controller/products/update_product.controller");
+const deleteProduct = require("../controller/products/delete_product.controller");
 
 router.get("/", getProducts);
 router.get("/:id", getProductById);
