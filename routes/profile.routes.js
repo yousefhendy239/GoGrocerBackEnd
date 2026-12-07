@@ -7,8 +7,8 @@ const edit_user = require("../controller/users profile/edit_user.controller.js")
 const delete_user = require("../controller/users profile/delete_user.controller.js");
 
 router.get("/", get_all_users);
-router.get("/profile", get_single_user);
-router.put("/:id", edit_user);
+router.get("/profile", auth.middleware, get_single_user);
+router.put("/:id", auth.middleware, edit_user);
 router.delete("/:id", delete_user);
 
 module.exports = router;
