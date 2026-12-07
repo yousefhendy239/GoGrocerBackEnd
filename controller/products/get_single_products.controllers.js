@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const product_model = require("../../models/products.models.js");
+const PRODUCTS = require("../../models/products.models.js");
 
 const get_single_products = async (req, res) => {
   //write logic in scope
@@ -8,31 +8,31 @@ const get_single_products = async (req, res) => {
 
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({
-        status: "error",
-        message: "Invalid product id",
+        status: 400,
+        message: "prduct not found",
         data: null,
       });
     }
 
-    const product = await product_model.findById(id);
+    const product = await PRODUCTS.findById(id);
 
     if (!product) {
       return res.status(404).json({
-        status: "error",
+        status: 404,
         message: "Product not found",
         data: null,
       });
     }
 
     res.status(200).json({
-      status: "success",
+      status: 200,
       message: "Product fetched successfully",
       data: product,
     });
   } catch (error) {
     res.status(500).json({
-      status: "error",
-      message: error.message,
+      status: 500,
+      message: "server down",
       data: null,
     });
   }

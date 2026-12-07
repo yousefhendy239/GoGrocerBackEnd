@@ -1,19 +1,18 @@
-const product_model = require("../../models/products.models.js");
+const PRODUCTS = require("../../models/products.models.js");
 
 const get_all_products = async (req, res) => {
   // write logic in scope
 
   try {
-    const products = await product_model.find().sort({ createdAt: -1 });
-
+    const products = await PRODUCTS.find({});
     res.status(200).json({
-      status: "success",
+      status: 200,
       message: "Products fetched successfully",
       data: products,
     });
   } catch (error) {
     res.status(500).json({
-      status: "error",
+      status: 500,
       message: error.message,
       data: null,
     });

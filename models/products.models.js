@@ -6,24 +6,14 @@ const productSchema = new mongoose.Schema(
     category: { type: String, required: true, trim: true },
     price: { type: Number, required: true, min: 0 },
     description: { type: String, default: "" },
-    image: { type: String, default: "" },
-    imagePublicId: { type: String, default: "" },
+    image_url: { type: String, required: true },
+    image_id: { type: String, required: true },
     unit: { type: String, default: "each" },
-    badge: { type: String, default: "" },
     rating: { type: Number, default: 0, min: 0, max: 5 },
     reviews: { type: Number, default: 0, min: 0 },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-productSchema.set("toJSON", {
-  virtuals: true,
-  versionKey: false,
-  transform: (_, ret) => {
-    delete ret._id;
-    delete ret.imagePublicId;
-    return ret;
-  },
-});
-
-module.exports = mongoose.model("Product", productSchema);
+const PRODUCTS = mongoose.model("Product", productSchema);
+module.exports = PRODUCTS;
