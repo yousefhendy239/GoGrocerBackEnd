@@ -21,7 +21,7 @@ app.use(
         return next(null, true);
       }
 
-      if (origin === allowed_origin) {
+      if (allowed_origin.includes(origin)) {
         return next(null, true);
       }
 

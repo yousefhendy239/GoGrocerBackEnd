@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const USER = require("../../models/user.model.js");
+const USER = require("../../models/user profile/user.model.js");
 
 const getSingleUser = async (req, res) => {
   try {
