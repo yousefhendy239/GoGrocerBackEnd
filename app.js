@@ -4,11 +4,29 @@ const cors = require("cors");
 const connectDB = require("./db/config.js");
 const productsRoutes = require("./routes/products.routes");
 const cartRoutes = require("./routes/cart.routes");
+const profileRoutes = require("./routes/profile.routes.js");
 
 const app = express();
-app.use(cors());
 app.use(express.json());
+//------
+const allowed_origin = "https://go-grocer-eta.vercel.app";
+app.use(
+  cors({
+    origin: (origin, next) => {
+      //test enay tool test
+      if (!origin) {
+        return next(null, true);
+      }
 
+      if (origin === allowed_origin) {
+        return next(null, true);
+      }
+
+      return next(null, false);
+    },
+  }),
+);
+//----------
 app.use(async (req, res, next) => {
   try {
     await connectDB();
@@ -25,7 +43,7 @@ app.use(async (req, res, next) => {
 
 app.get("/", (req, res) => {
   res.status(200).json({
-    status: "success",
+    status: 200,
     message: "Server is running successfully",
     data: null,
   });
@@ -33,9 +51,10 @@ app.get("/", (req, res) => {
 
 app.use("/api/v1/products", productsRoutes);
 app.use("/api/v1/cart", cartRoutes);
+app.use("/api/v1/profile", profileRoutes);
 app.use((req, res) => {
   res.status(404).json({
-    status: "error",
+    status: 404,
     message: "Route not found",
     data: null,
   });
