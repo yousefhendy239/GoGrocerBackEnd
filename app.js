@@ -9,7 +9,10 @@ const profileRoutes = require("./routes/profile.routes.js");
 const app = express();
 app.use(express.json());
 //------
-const allowed_origin = "https://go-grocer-eta.vercel.app";
+const allowed_origin = [
+  "https://go-grocer-eta.vercel.app",
+  "http://localhost:5173",
+];
 app.use(
   cors({
     origin: (origin, next) => {
