@@ -1,12 +1,21 @@
+
 const express = require("express");
-const connectDB = require("./db/config.js");
+
 require("dotenv").config();
 
+const authRoutes = require("./routes/auth.routes");
+
 const app = express();
+
 app.use(express.json());
 
-connectDB();
+// Database Connection
 
+
+// Authentication Routes
+app.use("/api/auth", authRoutes);
+
+// Home Route
 app.get("/", (req, res) => {
   res.status(200).json({
     status: "success",
@@ -15,6 +24,7 @@ app.get("/", (req, res) => {
   });
 });
 
+// Not Found
 app.use((req, res) => {
   res.status(404).json({
     status: "error",
