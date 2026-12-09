@@ -24,9 +24,6 @@ app.use(
         return next(null, true);
       }
 
-
-
-
       if (allowed_origin.includes(origin)) {
         return next(null, true);
       }
@@ -50,7 +47,6 @@ app.use(async (req, res, next) => {
   }
 });
 
-
 // Home Route
 app.get("/", (req, res) => {
   res.status(200).json({
@@ -59,8 +55,6 @@ app.get("/", (req, res) => {
     data: null,
   });
 });
-
-
 
 app.use("/api/auth", authRoutes);
 app.use("/api/v1/products", productsRoutes);

@@ -1,4 +1,4 @@
-const User = require("../models/auth.models");
+const User = require("../models/user profile/user.model.js");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -72,6 +72,7 @@ const register = async (req, res, next) => {
     next(error);
   }
 };
+
 const login = async (req, res, next) => {
   try {
     const { email, password } = req.body || {};

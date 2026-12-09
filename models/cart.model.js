@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 // Schema for each product inside the cart
@@ -30,7 +29,7 @@ const cartSchema = new mongoose.Schema(
       default: [],
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 module.exports = mongoose.model("Cart", cartSchema);
