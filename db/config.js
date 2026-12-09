@@ -22,23 +22,22 @@ const connectDB = async () => {
     ready_connection = mongoose
       .connect(MONGO_URL, {
         maxPoolSize: 5,
-        serverSelectionTimeoutMS: 10000,
       })
       .then(() => {
         console.log("DB connected");
         return mongoose.connection;
       })
       .catch((err) => {
-        console.log("Database Error:", err.message);
+        console.log("error in DB:", err.message);
         ready_connection = null;
         throw err;
       });
 
     return await ready_connection;
-
   } catch (err) {
-    console.log("Connection Error:", err.message);
-    throw err;
+    console.log("error in DB connection:", err.message);
+    ready_connection = null;
+    return ready_connection;
   }
 };
 

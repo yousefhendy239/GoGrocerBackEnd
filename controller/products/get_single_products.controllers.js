@@ -1,0 +1,41 @@
+const mongoose = require("mongoose");
+const PRODUCTS = require("../../models/products.models.js");
+
+const get_single_products = async (req, res) => {
+  //write logic in scope
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        status: 400,
+        message: "invalide id type",
+        data: null,
+      });
+    }
+
+    const product = await PRODUCTS.findById(id);
+
+    if (!product) {
+      return res.status(404).json({
+        status: 404,
+        message: "Product not found",
+        data: null,
+      });
+    }
+
+    res.status(200).json({
+      status: 200,
+      message: "Product fetched successfully",
+      data: product,
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: 500,
+      message: "server down",
+      data: null,
+    });
+  }
+};
+
+module.exports = get_single_products;

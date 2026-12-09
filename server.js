@@ -23,4 +23,13 @@ async function startServer() {
   }
 }
 
+
 startServer();
+
+app.on("error", () => {
+  console.log("app crashed");
+  process.exit(1);
+});
+
+module.exports = app;
+
