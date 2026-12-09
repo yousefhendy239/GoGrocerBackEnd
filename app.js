@@ -6,7 +6,10 @@ const productsRoutes = require("./routes/products.routes");
 const cartRoutes = require("./routes/cart.routes");
 const profileRoutes = require("./routes/profile.routes.js");
 
+const authRoutes = require("./routes/auth.routes");
+
 const app = express();
+
 app.use(express.json());
 //------
 const allowed_origin = [
@@ -20,6 +23,9 @@ app.use(
       if (!origin) {
         return next(null, true);
       }
+
+
+
 
       if (allowed_origin.includes(origin)) {
         return next(null, true);
@@ -44,6 +50,8 @@ app.use(async (req, res, next) => {
   }
 });
 
+
+// Home Route
 app.get("/", (req, res) => {
   res.status(200).json({
     status: 200,
@@ -52,9 +60,13 @@ app.get("/", (req, res) => {
   });
 });
 
+
+
+app.use("/api/auth", authRoutes);
 app.use("/api/v1/products", productsRoutes);
 app.use("/api/v1/cart", cartRoutes);
 app.use("/api/v1/profile", profileRoutes);
+
 app.use((req, res) => {
   res.status(404).json({
     status: 404,
